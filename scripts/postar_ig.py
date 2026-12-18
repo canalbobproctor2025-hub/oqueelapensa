@@ -328,9 +328,11 @@ def agendado():
     posta se hoje saíram menos posts do que horários já passados, com no mínimo 50 min entre posts."""
     agora = datetime.now()
     hoje = agora.strftime("%Y-%m-%d")
-    devidos = sum(1 for h in HORARIOS if agora.strftime("%H:%M") >= h)
+    # COMECA_EM (ex.: 2026-12-18T18:00): horários e posts anteriores não contam, para não "recuperar" o que nunca foi agendado
+    comeca = os.environ.get("COMECA_EM", "")
+    devidos = sum(1 for h in HORARIOS if agora.strftime("%H:%M") >= h and f"{hoje}T{h}" >= comeca)
     datas = sorted(v["publicado_em"] for v in ler_json(REGISTRO).values() if v.get("publicado_em"))
-    feitos = sum(1 for d in datas if d.startswith(hoje))
+    feitos = sum(1 for d in datas if d.startswith(hoje) and d >= comeca)
     if feitos >= devidos:
         return print(f"Em dia: {feitos} post(s) hoje para {devidos} horário(s) já passados.")
     if datas and (agora - datetime.fromisoformat(datas[-1])).total_seconds() < 50 * 60:
