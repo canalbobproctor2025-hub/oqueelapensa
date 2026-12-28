@@ -101,3 +101,4 @@
 [2026-12-28 14:00:06] lote02/50-nao-sabe-o-que-quer: enviando vídeo...
 [2026-12-28 14:01:36] lote02/50-nao-sabe-o-que-quer: PUBLICADO https://www.instagram.com/reel/Dhf_X4EheS_/
 [2026-12-28 18:00:05] Fila vazia: nada para postar.
+[2026-12-28 18:15:07] Fila vazia: nada para postar.
